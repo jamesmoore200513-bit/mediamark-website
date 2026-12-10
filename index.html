@@ -44,6 +44,11 @@ a{color:inherit;text-decoration:none}
 .cf button{cursor:pointer;font-family:inherit;border:0;background:#0D0D0D;color:#FAFAF9;border-radius:999px;padding:18px 30px;min-height:52px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;justify-self:start}
 .cf button:hover{background:#FAFAF9;color:#0D0D0D}
 #thanks{display:none;margin:40px 0 0;font-size:20px;font-weight:500}#thanks:target{display:block}
+html,body{overflow-x:clip}
+@media (min-width:900px){.svc-img{position:sticky;top:96px}}
+@media (max-width:899px){.svc-pic{aspect-ratio:4/3!important;max-height:360px}}
+@media (max-width:640px){.nav a:not(.cta){display:none}.hdr-in{padding-top:14px!important;padding-bottom:14px!important}}
+@media (prefers-reduced-motion:reduce){.glow,.glow2,.rec{animation:none}.fx,.fximg,.fxwrap{transition:none}}
 </style>
 
 </head>
@@ -53,7 +58,7 @@ a{color:inherit;text-decoration:none}
 
 <!-- HEADER -->
 <header style="position: sticky; top: 0; z-index: 10; backdrop-filter: blur(10px); background: rgba(13,13,13,0.55)">
-<div style="max-width: 1440px; margin: 0 auto; padding: 20px clamp(20px, 4vw, 56px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<div class="hdr-in" style="max-width: 1440px; margin: 0 auto; padding: 20px clamp(20px, 4vw, 56px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <a href="#top" aria-label="MediaMark home" style="display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 17px; letter-spacing: -0.02em"><img src="assets/logo-light.png" alt="MediaMark logo" style="height: 28px; width: auto; display: block"><span>media<span style="color: #FF6123">mark</span></span></a>
 <nav class="nav" style="display: flex; flex-wrap: wrap; align-items: center; gap: clamp(16px, 2.6vw, 40px); font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">
 <a href="#about">About</a>
@@ -66,14 +71,14 @@ a{color:inherit;text-decoration:none}
 </header>
 
 <!-- HERO -->
-<section id="top" style="position: relative; min-height: 860px; height: 100vh; max-height: 1000px; display: flex; flex-direction: column; justify-content: flex-end; margin-top: -76px">
+<section id="top" style="position: relative; min-height: min(860px, 100svh); height: 100vh; height: 100svh; max-height: 1000px; display: flex; flex-direction: column; justify-content: flex-end; margin-top: -76px">
 <div id="glow" class="glow" aria-hidden="true" style="display: none; position: absolute; width: 70vw; height: 70vw; max-width: 1100px; max-height: 1100px; right: -12vw; top: -10vw; border-radius: 50%; background: radial-gradient(circle, #FF6123 0%, rgba(255,97,35,0.55) 25%, rgba(255,97,35,0.12) 50%, rgba(13,13,13,0) 68%); filter: blur(30px)"></div>
 
 <canvas id="hero-gl" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
 <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 65%; background: linear-gradient(to top, rgba(13,13,13,0.92) 0%, rgba(13,13,13,0.6) 45%, rgba(13,13,13,0) 100%); pointer-events: none"></div>
 <div style="position: relative; max-width: 1440px; width: 100%; box-sizing: border-box; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px) 48px; pointer-events: none">
 <p style="margin: 0 0 28px; font-size: 12px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.85">Pub &amp; hospitality marketing agency</p>
-<h1 style="margin: 0; font-weight: 200; font-size: clamp(56px, 10.5vw, 168px); line-height: 0.92; letter-spacing: -0.045em">Elevate your media.<br>Leave your <span style="color: #FF6123; font-weight: 300">mark.</span></h1>
+<h1 style="margin: 0; font-weight: 200; font-size: clamp(46px, 10.5vw, 168px); line-height: 0.92; letter-spacing: -0.045em">Elevate your media.<br>Leave your <span style="color: #FF6123; font-weight: 300">mark.</span></h1>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px; margin-top: 56px; padding-top: 28px; border-top: 1px solid rgba(250,250,249,0.18)">
 <p style="margin: 0; max-width: 460px; font-size: 17px; line-height: 1.55; opacity: 0.85">High-quality video, content and paid social for pubs, bars and hotels. Every video crafted from idea to final cut.</p>
 <div style="display: flex; gap: 40px; align-items: center; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; pointer-events: auto">
@@ -92,7 +97,7 @@ a{color:inherit;text-decoration:none}
 <p class="fx" style="margin: 40px 0 0; max-width: 580px; font-size: 17px; line-height: 1.65; opacity: 0.78; transition-delay: .4s">High-quality video is what sets us apart. We spend hours on every piece, taking it from idea to script, shoot, edit and final delivery, so your venue looks as good on screen as it feels on a Friday night. We specialise in one industry, hospitality, because we've filmed the Friday rush and know what actually fills a room.</p>
 </div>
 <div class="fxwrap" style="flex: 1 1 360px; min-width: 0; position: relative; aspect-ratio: 4 / 5; max-height: 640px; overflow: hidden; background: #1C1D1F">
-<img class="fximg ab" src="assets/cocktail.jpg" alt="Camera reviewing a styled cocktail shot on set" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%">
+<img loading="lazy" decoding="async" class="fximg ab" src="assets/cocktail.jpg" alt="Camera reviewing a styled cocktail shot on set" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%">
 <div style="position: absolute; left: 20px; top: 20px; display: flex; align-items: center; gap: 8px; background: rgba(13,13,13,0.7); backdrop-filter: blur(6px); padding: 8px 14px; border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase"><span class="rec" style="width: 8px; height: 8px; border-radius: 50%; background: #FF3B30; display: block"></span>On set</div>
 </div>
 </section>
@@ -107,12 +112,12 @@ a{color:inherit;text-decoration:none}
 <p style="margin: 0; max-width: 340px; font-size: 15px; line-height: 1.6; opacity: 0.6">Hover a service to see it behind the lens.</p>
 </div>
 <div class="svc" style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
-<div style="flex: 1 1 360px; position: sticky; top: 96px; min-width: 0">
-<div style="position: relative; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: #1C1D1F">
-<img class="ph i1" src="assets/svc-pizza.jpg" alt="Camera filming a pizza in a wood-fired oven">
-<img class="ph i2" src="assets/svc-kitchen.jpg" alt="Camera filming a dish being cooked in a commercial kitchen">
-<img class="ph i3" src="assets/svc-table.jpg" alt="Camera reviewing a shot of a full table of food and wine">
-<img class="ph i4" src="assets/cocktail.jpg" alt="Camera reviewing a styled cocktail photo">
+<div class="svc-img" style="flex: 1 1 360px; min-width: 0">
+<div class="svc-pic" style="position: relative; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: #1C1D1F">
+<img loading="lazy" decoding="async" class="ph i1" src="assets/svc-pizza.jpg" alt="Camera filming a pizza in a wood-fired oven">
+<img loading="lazy" decoding="async" class="ph i2" src="assets/svc-kitchen.jpg" alt="Camera filming a dish being cooked in a commercial kitchen">
+<img loading="lazy" decoding="async" class="ph i3" src="assets/svc-table.jpg" alt="Camera reviewing a shot of a full table of food and wine">
+<img loading="lazy" decoding="async" class="ph i4" src="assets/cocktail.jpg" alt="Camera reviewing a styled cocktail photo">
 <div style="position: absolute; left: 20px; top: 20px; display: flex; align-items: center; gap: 8px; background: rgba(13,13,13,0.7); backdrop-filter: blur(6px); padding: 8px 14px; border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase"><span class="rec" style="width: 8px; height: 8px; border-radius: 50%; background: #FF3B30; display: block"></span>Behind the lens</div>
 <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 24px; background: linear-gradient(to top, rgba(13,13,13,0.85), rgba(13,13,13,0)); font-size: 14px; line-height: 1.5; opacity: 0.9">Shot on location by the MediaMark team.</div>
 </div>
@@ -159,7 +164,7 @@ a{color:inherit;text-decoration:none}
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 16px;">
 <div class="vt" style="position: relative; width: 100%; aspect-ratio: 9 / 16; overflow: hidden; background: #1C1D1F">
-<video class="wv" data-i="0" src="assets/zetland.mp4" poster="assets/poster-zetland.jpg" autoplay muted loop playsinline aria-label="Steaks searing on a grill, filmed for Zetland Hotel" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
+<video class="wv" data-i="0" src="assets/zetland.mp4" poster="assets/poster-zetland.jpg" muted loop playsinline preload="none" aria-label="Steaks searing on a grill, filmed for Zetland Hotel" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
 <span style="position: absolute; left: 16px; top: 16px; background: rgba(13,13,13,0.7); backdrop-filter: blur(6px); padding: 7px 12px; border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase">Food</span>
 <button class="snd" data-snd="0" aria-label="Toggle sound" style="position: absolute; right: 16px; bottom: 16px">Sound off</button>
 </div>
@@ -168,7 +173,7 @@ a{color:inherit;text-decoration:none}
 </div>
 <div style="display: flex; flex-direction: column; gap: 16px; padding-top: clamp(0px, 6vw, 96px);">
 <div class="vt" style="position: relative; width: 100%; aspect-ratio: 9 / 16; overflow: hidden; background: #1C1D1F">
-<video class="wv" data-i="1" src="assets/palace.mp4" poster="assets/poster-palace.jpg" autoplay muted loop playsinline aria-label="Presenter promoting UFC fight nights on the pub screens" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
+<video class="wv" data-i="1" src="assets/palace.mp4" poster="assets/poster-palace.jpg" muted loop playsinline preload="none" aria-label="Presenter promoting UFC fight nights on the pub screens" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
 <span style="position: absolute; left: 16px; top: 16px; background: rgba(13,13,13,0.7); backdrop-filter: blur(6px); padding: 7px 12px; border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase">Pub promotion</span>
 <button class="snd" data-snd="1" aria-label="Toggle sound" style="position: absolute; right: 16px; bottom: 16px">Sound off</button>
 </div>
@@ -177,7 +182,7 @@ a{color:inherit;text-decoration:none}
 </div>
 <div style="display: flex; flex-direction: column; gap: 16px;">
 <div class="vt" style="position: relative; width: 100%; aspect-ratio: 9 / 16; overflow: hidden; background: #1C1D1F">
-<video class="wv" data-i="2" src="assets/epping.mp4" poster="assets/poster-epping.jpg" autoplay muted loop playsinline aria-label="Tribute band performing to a packed crowd at The Epping Hotel" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
+<video class="wv" data-i="2" src="assets/epping.mp4" poster="assets/poster-epping.jpg" muted loop playsinline preload="none" aria-label="Tribute band performing to a packed crowd at The Epping Hotel" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
 <span style="position: absolute; left: 16px; top: 16px; background: rgba(13,13,13,0.7); backdrop-filter: blur(6px); padding: 7px 12px; border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase">Event promotion</span>
 <button class="snd" data-snd="2" aria-label="Toggle sound" style="position: absolute; right: 16px; bottom: 16px">Sound off</button>
 </div>
@@ -231,7 +236,7 @@ a{color:inherit;text-decoration:none}
 <footer id="contact" style="background: #FF6123; color: #0D0D0D">
 <div style="max-width: 1440px; margin: 0 auto; padding: clamp(80px, 10vw, 140px) clamp(20px, 4vw, 56px) 40px">
 <p style="margin: 0 0 32px; font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase">It all begins with an idea</p>
-<h2 style="margin: 0; font-weight: 200; font-size: clamp(56px, 10vw, 160px); line-height: 0.92; letter-spacing: -0.05em">Still have questions?<br>Let's chat.</h2>
+<h2 style="margin: 0; font-weight: 200; font-size: clamp(44px, 10vw, 160px); line-height: 0.92; letter-spacing: -0.05em">Still have questions?<br>Let's chat.</h2>
 <p id="thanks">Thanks, your message has been sent. We'll be in touch soon.</p>
 <form class="cf" action="https://formsubmit.co/James@mediamark.au" method="POST">
 <input type="hidden" name="_subject" value="New enquiry from mediamark.au">
@@ -248,7 +253,7 @@ a{color:inherit;text-decoration:none}
 </form>
 <p style="margin: 24px 0 0; font-size: 15px">Or email us directly at <a href="mailto:James@mediamark.au" style="font-weight: 600; text-decoration: underline">James@mediamark.au</a></p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 32px; margin-top: clamp(80px, 10vw, 140px); padding-top: 32px; border-top: 1px solid rgba(13,13,13,0.3); font-size: 14px; line-height: 1.9">
-<div><img src="assets/logo-dark.png" alt="MediaMark logo" style="height: 44px; width: auto; display: block; margin-bottom: 16px"><p style="margin: 0">Pub &amp; hospitality marketing agency.</p></div>
+<div><img loading="lazy" decoding="async" src="assets/logo-dark.png" alt="MediaMark logo" style="height: 44px; width: auto; display: block; margin-bottom: 16px"><p style="margin: 0">Pub &amp; hospitality marketing agency.</p></div>
 <div style="display: flex; flex-direction: column"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 8px">Explore</span><a href="#services">Services</a><a href="#packages">Packages</a><a href="#work">Work</a></div>
 <div style="display: flex; flex-direction: column"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 8px">Follow</span><a href="https://www.instagram.com/mediamark.au/">Instagram</a><a href="https://www.facebook.com/profile.php?id=61568313900976">Facebook</a></div>
 <div style="display: flex; flex-direction: column"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 8px">Contact</span><a href="mailto:James@mediamark.au">James@mediamark.au</a><span>© 2026 MediaMark</span></div>
@@ -263,7 +268,8 @@ a{color:inherit;text-decoration:none}
   // videos + sound toggles
   var vids = Array.prototype.slice.call(document.querySelectorAll('video.wv'));
   var sound = -1;
-  vids.forEach(function(v){ v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function(){}); });
+  var tryPlay = function(v){ var p = v.play(); if (p && p.catch) p.catch(function(){}); };
+  if ('IntersectionObserver' in window) { var vio = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) tryPlay(e.target); else e.target.pause(); }); }, { rootMargin: '200px 0px' }); vids.forEach(function(v){ v.muted = true; vio.observe(v); }); } else { vids.forEach(function(v){ v.muted = true; v.preload = 'auto'; tryPlay(v); }); }
   document.querySelectorAll('[data-snd]').forEach(function(btn){
     btn.addEventListener('click', function(){
       var n = +btn.getAttribute('data-snd'); var on = sound === n ? -1 : n;
@@ -341,15 +347,18 @@ void main(){
   var loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   var U = function(n){ return gl.getUniformLocation(pr, n); };
   var uR=U('R'),uT=U('T'),uM=U('M'),uA=U('A'),uB=U('B'),uD=U('D'),uV=U('V'), vis = 0;
-  var size = function(){ var d = Math.min(window.devicePixelRatio || 1, 1.5); c.width = Math.max(1, c.clientWidth * d); c.height = Math.max(1, c.clientHeight * d); gl.viewport(0, 0, c.width, c.height); };
+  var size = function(){ var d = Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1 : 1.5); c.width = Math.max(1, c.clientWidth * d); c.height = Math.max(1, c.clientHeight * d); gl.viewport(0, 0, c.width, c.height); };
   size(); if (window.ResizeObserver) new ResizeObserver(size).observe(c); else window.addEventListener('resize', size);
   var mouse = [0.68, 0.58], target = [0.68, 0.58], moved = false;
   window.addEventListener('pointermove', function(e){
     var r = c.getBoundingClientRect(); moved = e.clientY >= r.top && e.clientY <= r.bottom; if (!moved) return;
     target = [(e.clientX - r.left) / r.width, 1 - (e.clientY - r.top) / r.height];
   });
+  var heroOn = true, still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ heroOn = es[0].isIntersecting; }).observe(c);
   var t0 = performance.now();
   var loop = function(now){
+    if (!heroOn || (still && now - t0 > 100)) { requestAnimationFrame(loop); return; }
     var t = (now - t0) / 1000;
     vis += ((moved ? 1 : 0) - vis) * 0.08;
     mouse[0] += (target[0] - mouse[0]) * 0.18; mouse[1] += (target[1] - mouse[1]) * 0.18;
